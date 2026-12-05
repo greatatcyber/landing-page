@@ -148,6 +148,15 @@
       font-size: 24px;
       color: var(--ink);
     }
+    /* ===== Logo ===== */
+    .topbar .brand-logo { display: flex; flex-direction: row; align-items: center; gap: 18px; text-decoration: none; color: inherit; }
+    .topbar .brand-logo img { height: 52px; width: auto; display: block; }
+    .topbar .brand .s { border-left: 1px solid #2a3d5c; padding-left: 18px; }
+    .topbar { padding-top: 8px; padding-bottom: 8px; }
+    .hero .hero-logo { display: block; height: clamp(110px, 18vw, 180px); width: auto; max-width: 90%; margin: -24px auto 28px; }
+    .footer-logo { display: block; height: 64px; width: auto; margin: 0 auto 14px; }
+    @media (max-width: 600px) { .topbar .brand .s { display: none; } }
+
     .cta-banner p {
       margin: 0 0 24px;
       color: var(--muted);
@@ -160,10 +169,10 @@
 <body>
   <!-- Topbar -->
   <div class="topbar">
-    <div class="brand">
-      <div class="t">🛡️ Great@Cyber 🛡️</div>
+    <a class="brand brand-logo" href="/" aria-label="Great@Cyber home">
+      <img src="images/greatatcyber-logo-dark.svg" alt="Great@Cyber" width="118" height="52">
       <div class="s">Free Cyber-security, InfoSec & Other Useful Tools</div>
-    </div>
+    </a>
     <div class="spacer"></div>
     <div class="tools">
       <!-- button class="btn btn-outline">About</button>
@@ -175,6 +184,7 @@
   <main class="main" style="max-width: 1020px; padding-top: 0;">
     <!-- Hero Section -->
     <section class="hero">
+      <img class="hero-logo" src="images/greatatcyber-logo-dark.svg" alt="" aria-hidden="true">
       <h1>Cybersecurity Made Accessible</h1>
       <p class="subtitle">Free tools for security professionals, developers, and security enthusiasts.</p>
       <div class="cta-group">
@@ -273,6 +283,7 @@ Great@Cyber is a personal project to provide free, useful tools (with the aid of
 
     <!-- Footer -->
     <footer style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13px;">
+      <img class="footer-logo" src="images/greatatcyber-logo.svg" alt="Great@Cyber" width="145" height="64">
       <p style="margin: 0;">© 2026 Great@Cyber. <br>Free and open-source cybersecurity utilities for everyone.</p>
 
     </footer>
