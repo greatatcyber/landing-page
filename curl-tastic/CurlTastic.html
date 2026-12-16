@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurlTastic</title>
+<meta name="claude:search" content="CurlTastic, a curl command builder for testing HTTP APIs. Choose a method and URL, add query parameters, headers, authentication (bearer token, basic or API key) and a JSON, form, multipart or file body, and the page writes a ready-to-paste curl command for macOS/Linux, Windows cmd or PowerShell, with each flag explained. Pale grey-blue page with a navy header carrying the Great@Cyber logo, white cards and teal accents, beside a navy terminal-style output panel. Similar to the code snippet generator in Postman or a curl converter.">
+<style>
+:root{color-scheme:light;--top:#0B1F3A;--bg:#EAEEF3;--ink:#0B1F3A;--card:#fff;--field:#fff;--line:#D7DCE3;--mute:#5A6675;--pink:#1F8A8A;--tealbg:#E6F3F3;--bad:#C0392B;--term:#0B1F3A;--tink:#DFE7F0;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--monof:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--radius:12px;--shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.2;margin:0}
+code,pre,.mono{font-family:var(--monof)}
+code{overflow-wrap:anywhere;font-size:.92em}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:44px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+button{font:600 14px var(--sans);min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7FC8C8;outline-offset:2px}
+.pri{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+.label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin:0 0 4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brandwrap{display:flex;align-items:center;gap:14px}
+.logolink{display:flex;flex:none;border-radius:6px}
+.logo{height:44px;width:auto;flex:none}
+.brand{border-left:1px solid #274468;padding-left:14px}
+.brand h1{display:block;font-size:15px}
+.brand small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9FB2CC}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{background:#13294A;color:#DFE7F0;border-color:#274468;min-height:40px}
+.intro{max-width:1120px;margin:0 auto;padding:20px 20px 0;color:var(--mute)}
+.intro p{margin:0;max-width:70ch}
+</style>
+<header class="top">
+  <div class="brandwrap">
+    <a class="logolink" href="https://greatatcyber.uk" title="Great@Cyber (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 100 1470 650" class="logo" role="img" aria-label="Great@Cyber"><defs><linearGradient id="swooshTop" x1="462" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2F6BFF"></stop><stop offset="0.5" stop-color="#0A7BEB"></stop><stop offset="1" stop-color="#00C3FF"></stop></linearGradient><linearGradient id="swooshBottom" x1="65" y1="0" x2="617" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2F6BFF"></stop><stop offset="0.6" stop-color="#0A72E6"></stop><stop offset="1" stop-color="#00B8FF"></stop></linearGradient></defs><path fill="url(#swooshTop)" d="M462,283 C700,170 900,120 1050,133 C1185,146 1218,212 1196,258 C1180,292 1152,310 1130,328 C1148,290 1150,240 1120,213 C1062,168 900,170 750,193 C620,214 520,250 462,283 Z"></path><path fill="url(#swooshBottom)" d="M181,406 C108,462 58,520 68,570 C82,626 170,636 262,630 C384,621 502,572 617,522 C500,562 380,590 270,587 C172,585 120,552 125,505 C129,470 150,440 181,406 Z"></path><path fill="#FFFFFF" d="M287.7 506Q253.2 506 231.6 500.4Q210.1 494.8 200 482.3Q190 469.7 190 448Q190 437.2 192.3 423.7Q194.6 410.3 198.6 393.9Q204.7 369.1 211.7 351Q218.7 332.9 228.6 320.6Q238.5 308.4 252.5 301.3Q266.5 294.1 286.8 291Q307.1 288 335.5 288Q349.1 288 365.5 288.9Q381.8 289.8 398.2 291.5Q414.5 293.2 427.8 295.4L415.9 343.7Q405.2 342.5 392.9 341.7Q380.7 340.9 370 340.3Q359.2 339.7 352.7 339.7Q335.8 339.7 324.9 340.3Q313.9 340.9 307.1 343.7Q300.3 346.5 295.9 352.5Q291.6 358.6 288.2 369.4Q284.8 380.2 280.9 397Q277.3 411.2 275.3 420.9Q273.3 430.7 273.3 437.5Q273.3 444.6 276.2 448.7Q279.1 452.7 285 454.1Q290.9 455.5 300.6 455.5Q302 455.5 304.7 455.3Q307.4 455.2 310.7 455.2H316.4L324.3 422H300.6L312.1 375.3H409.1L378.6 499.4Q365.3 501.3 349.1 502.7Q332.9 504.1 317 505Q301 506 287.7 506ZM403 503.5 441.8 345.5H516.2L511.2 371.9H514.7Q522.7 360.1 530.6 353.9Q538.5 347.7 549.4 345.4Q560.4 343.1 576.9 343.1L562.5 400.7Q544.6 400.7 532.7 402.7Q520.9 404.7 513.5 409.8Q506.1 414.9 501.5 424.8Q496.8 434.7 492.8 450.5L479.5 503.5ZM654.2 506Q618.2 506 597.9 501.9Q577.6 497.9 569.5 489.1Q561.5 480.2 561.5 466.6Q561.5 458 562.7 447.6Q564 437.2 566.8 424.8Q571.9 402.8 577.3 387.4Q582.7 371.9 592.5 362.1Q602.4 352.4 620.7 347.7Q639.1 343.1 670 343.1Q702.3 343.1 720.1 346.3Q737.9 349.6 744.7 357Q751.5 364.4 751.5 377.1Q751.5 383 750.1 391.4Q748.6 399.7 746.5 408.4Q744.3 417.1 742.2 424.8L738.9 436.9H639.1Q638.7 439.1 637.6 443.4Q636.5 447.7 636.5 449.6Q636.5 454.5 638.9 456.6Q641.2 458.6 649.7 459Q658.1 459.5 676.4 459.5Q682.5 459.5 691.7 459.2Q700.9 458.9 711.5 458.4Q722.1 458 732.5 457.3L722.1 499.8Q714.9 501.6 703.7 503Q692.6 504.4 679.7 505.2Q666.7 506 654.2 506ZM645.5 410.6H676.4L677.5 405.6Q678.6 400.4 679.3 397.1Q680 393.9 680 391.4Q680 388.3 678.8 386.9Q677.5 385.5 674.6 385.2Q671.8 384.9 667.1 384.9Q661.3 384.9 658.1 385.5Q654.9 386.1 652.9 388.4Q650.9 390.8 649.3 396Q647.7 401.3 645.5 410.6ZM801.8 506Q785.7 506 774.9 502.7Q764.1 499.4 758.7 491.2Q753.3 483 753.3 468.5Q753.3 460.1 754.6 449.3Q755.8 438.4 759.1 425.1Q764.8 401 771.5 385Q778.1 369.1 786.6 359.9Q795 350.8 805.8 347.1Q816.6 343.4 830.2 343.4Q840.3 343.4 849.2 344.6Q858.2 345.9 865.6 349.6Q873 353.3 877.6 361.3H881.2L887 345.5H961.7L922.9 503.5H848.5L851.8 485.8H847.8Q841.3 494.2 833.8 498.5Q826.3 502.9 818.2 504.4Q810.1 506 801.8 506ZM843.9 454.9Q848.9 454.9 851.8 454.4Q854.6 453.9 856.3 452.2Q857.9 450.5 859.3 447.1Q860.4 444.6 861.8 439.8Q863.3 435 864.7 429.3Q866.1 423.6 867.6 418Q869 412.4 869.7 407.8Q870.4 403.1 870.4 401Q870.4 396.3 868.1 395.2Q865.8 394.2 858.6 394.2Q853.2 394.2 850 394.8Q846.7 395.4 844.6 398.2Q842.4 401 840.6 407.2Q838.8 413.4 836 424.5Q833.4 433.8 832.4 439.5Q831.3 445.3 831.3 448.7Q831.3 451.5 832.5 452.8Q833.8 454.2 836.7 454.5Q839.5 454.9 843.9 454.9ZM1084.6 503.5Q1054 503.5 1033.6 502.9Q1013.1 502.2 1001 499.3Q989 496.4 983.8 490Q978.6 483.7 978.6 472.2Q978.6 467.6 979.3 462Q980 456.4 981.5 449.9Q982.9 443.4 984.7 435.7L995.5 392H965.3L976.8 345.5H1007L1018.1 299.7H1096.4L1085.3 345.5H1122L1110.5 392H1073.8L1061.2 443.1Q1060.9 444.9 1060.5 446.7Q1060.2 448.4 1060 449.6Q1059.8 450.8 1059.8 451.8Q1059.8 455.2 1062.8 457.3Q1065.9 459.5 1073.4 460.3Q1081 461 1095 461Z"></path><path fill="#00A6F4" d="M1402 372.9Q1402 398 1392.8 419.6Q1383.6 441.2 1365.7 454.1Q1347.9 466.9 1323.3 466.9Q1307.1 466.9 1296.4 460.7Q1285.7 454.5 1281.7 443.3Q1273.3 454.8 1259.6 461.1Q1245.9 467.5 1229.8 467.5Q1206.4 467.5 1193.4 454.5Q1180.3 441.5 1180.3 418.4Q1180.3 396.8 1189.5 377.8Q1198.7 358.7 1215.1 347.2Q1231.6 335.6 1252.4 335.6Q1278.6 335.6 1287.9 353.4L1290.7 337.7H1333.6L1319.6 411.9Q1318.6 416.7 1318.6 421.1Q1318.6 427.6 1321.4 431Q1324.2 434.4 1331.1 434.4Q1346 434.4 1353.9 416.2Q1361.9 398 1361.9 374.4Q1361.9 340.7 1339.2 321.3Q1316.5 301.9 1276.1 301.9Q1241.3 301.9 1212.8 317.9Q1184.4 333.9 1168.1 361.5Q1151.7 389.2 1151.7 422.3Q1151.7 458 1173.8 477.8Q1195.9 497.7 1235.3 497.7Q1265.8 497.7 1290.1 487L1298.8 519.2Q1268.3 532 1230.4 532Q1194.6 532 1167.9 518.9Q1141.2 505.9 1126.6 482Q1112 458 1112 426.1Q1112 381.5 1134 345.3Q1156.1 309 1194.8 288.5Q1233.5 268 1281.3 268Q1318 268 1345.2 281.1Q1372.4 294.3 1387.2 318.1Q1402 341.9 1402 372.9ZM1279.8 394.5Q1279.8 384.1 1274 377.9Q1268.3 371.7 1258 371.7Q1244.1 371.7 1235 383Q1226 394.2 1226 409.6Q1226 419.3 1231.5 425.2Q1236.9 431.1 1246.8 431.1Q1260.5 431.1 1270.2 420.3Q1279.8 409.6 1279.8 394.5Z"></path><path fill="#FFFFFF" d="M859.8 683.4Q838.6 683.4 824.6 680.3Q810.7 677.3 803.8 670.4Q797 663.5 797 651.8Q797 644.6 798.6 635.4Q800.2 626.2 803.7 614.7Q808.9 597.2 813.8 585.1Q818.7 573 824.8 565.3Q830.9 557.6 840 553.4Q849.1 549.2 862.7 547.7Q876.3 546.1 896 546.1Q904 546.1 912.6 546.6Q921.2 547.1 929.1 547.9Q936.9 548.6 942.4 549.8L934.2 580.2Q924.2 579.6 918 579.3Q911.7 578.9 908.1 578.8Q904.5 578.7 902 578.7Q893.3 578.7 887.5 579.1Q881.8 579.4 878 581.2Q874.3 583 871.9 586.8Q869.6 590.6 867.3 597.4Q865.1 604.2 862.3 614.7Q859.8 623.9 858.2 630.7Q856.6 637.5 856.6 640.5Q856.6 644.9 859.1 647.2Q861.6 649.4 867.2 650.1Q872.8 650.8 882.3 650.8Q889.8 650.8 899.4 650.4Q909 650 916.5 649.2L908 680.2Q902.3 681 894 681.8Q885.8 682.6 876.9 683Q868.1 683.4 859.8 683.4ZM973.9 722Q963.1 722 953.5 721.6Q943.9 721.2 936.2 720.5Q928.5 719.8 923.5 719L930.5 692.7H963.4Q973.6 692.7 979.5 692.4Q985.3 692.1 988.3 690.9Q991.3 689.6 992.7 686.5Q994.1 683.4 995.6 677.7Q996.3 675.2 997 672.6Q997.6 670.1 998.3 667.6H995.8Q990.6 672.8 984.7 675.6Q978.9 678.3 973.4 679.3Q967.9 680.2 963.1 680.2Q950.9 680.2 943.8 677.8Q936.7 675.4 933.8 670.7Q931 666 931 659.2Q931 655.3 931.7 650.9Q932.4 646.5 933.9 641.4L950.2 582.4H1003.6L990.1 631.7Q988.8 636.6 988.1 639.6Q987.3 642.6 987.3 644.4Q987.3 646.1 988.1 646.9Q988.8 647.7 990.3 647.8Q991.8 647.9 994.3 647.9Q997.6 647.9 999.6 647.6Q1001.6 647.3 1002.8 645.8Q1004.1 644.4 1005.2 641Q1006.3 637.7 1008.1 631.7L1021.5 582.4H1074.9L1046.5 685.9Q1043.7 695.8 1038.4 702.7Q1033 709.7 1024.4 714Q1015.8 718.2 1003.3 720.1Q990.8 722 973.9 722ZM1159.3 683.4Q1152.3 683.4 1145.7 682.4Q1139.1 681.4 1134.2 678.7Q1129.3 675.9 1126.8 670.7H1124.1L1119.8 681.8H1068.4L1107.6 537H1161L1146 592.3H1148.5Q1153.5 587.2 1158.7 584.9Q1163.8 582.6 1169 581.8Q1174.2 581 1178.7 581Q1190.5 581 1198 583.2Q1205.4 585.3 1209.2 590.6Q1212.9 595.8 1212.9 605.2Q1212.9 610.4 1212.1 617.2Q1211.2 623.9 1208.9 632.5Q1204.9 647.7 1200.2 657.6Q1195.5 667.6 1189.6 673.2Q1183.7 678.9 1176.2 681.1Q1168.8 683.4 1159.3 683.4ZM1140.3 651.2Q1144.3 651.2 1146.5 650.8Q1148.8 650.4 1150.2 648.7Q1151.5 646.9 1152.8 643Q1154 639.1 1156 632.1Q1157.5 626.4 1158.4 622.7Q1159.3 619 1159.3 617.1Q1159.3 615.1 1158.4 614.2Q1157.5 613.4 1155.7 613.2Q1153.8 613 1150.5 613Q1147.5 613 1145.6 613.2Q1143.6 613.4 1142.3 614.2Q1141.1 615.1 1140.1 617.1Q1139.3 618.4 1138.3 621.6Q1137.3 624.7 1136.2 628.5Q1135.1 632.3 1134.1 636Q1133.1 639.7 1132.5 642.7Q1131.8 645.7 1131.8 646.9Q1131.8 649.8 1133.8 650.5Q1135.8 651.2 1140.3 651.2ZM1281.3 683.4Q1256.3 683.4 1242.2 680.8Q1228.1 678.3 1222.5 672.7Q1216.9 667.2 1216.9 658.6Q1216.9 653.1 1217.8 646.6Q1218.7 640.1 1220.7 632.3Q1224.2 618.4 1227.9 608.7Q1231.6 598.9 1238.5 592.8Q1245.4 586.7 1258.1 583.7Q1270.8 580.8 1292.3 580.8Q1314.7 580.8 1327.1 582.9Q1339.4 584.9 1344.2 589.6Q1348.9 594.3 1348.9 602.3Q1348.9 606 1347.9 611.2Q1346.9 616.5 1345.4 621.9Q1343.9 627.4 1342.4 632.3L1340.2 639.9H1270.8Q1270.6 641.2 1269.8 644Q1269.1 646.7 1269.1 647.9Q1269.1 651 1270.7 652.3Q1272.3 653.5 1278.2 653.8Q1284 654.1 1296.8 654.1Q1301 654.1 1307.4 653.9Q1313.7 653.7 1321.1 653.4Q1328.5 653.1 1335.7 652.7L1328.5 679.5Q1323.5 680.6 1315.7 681.5Q1308 682.4 1299 682.9Q1290 683.4 1281.3 683.4ZM1275.3 623.3H1296.8L1297.5 620.2Q1298.3 616.9 1298.8 614.8Q1299.3 612.8 1299.3 611.2Q1299.3 609.3 1298.4 608.4Q1297.5 607.5 1295.5 607.3Q1293.5 607.1 1290.3 607.1Q1286.3 607.1 1284 607.5Q1281.8 607.9 1280.4 609.4Q1279.1 610.8 1277.9 614.1Q1276.8 617.5 1275.3 623.3ZM1347.2 681.8 1374.1 582.4H1425.8L1422.3 598.9H1424.8Q1430.3 591.5 1435.8 587.6Q1441.2 583.7 1448.9 582.3Q1456.5 580.8 1468 580.8L1458 617.1Q1445.5 617.1 1437.3 618.3Q1429 619.6 1423.9 622.8Q1418.8 626 1415.5 632.3Q1412.3 638.5 1409.6 648.5L1400.3 681.8Z"></path><g fill="none" stroke="#3FA9F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M512,612 H582 L629,572 H800"></path><path d="M452,650 H590 L642,605 H790"></path><path d="M547,688 H597 L659,637 H780"></path><circle cx="500" cy="612" r="12"></circle><circle cx="440" cy="650" r="12"></circle><circle cx="535" cy="688" r="12"></circle></g></svg></a>
+    <div class="brand"><h1>CurlTastic</h1><small>Build the request, copy the command</small></div>
+  </div>
+  <div class="acts">
+    <button id="impbtn" type="button">Import curl</button>
+    <button id="undo" type="button" disabled>Undo</button>
+    <button id="new" type="button">New request</button>
+  </div>
+</header>
+<div class="intro"><p>Set the destination, headers, authentication and body for a HyperText Transfer Protocol (HTTP) request. The command updates as you type, ready to paste into a terminal.</p></div>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:16px 20px 28px;display:grid;gap:20px;grid-template-areas:"req" "out" "build" "saved"}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"req out" "build out" "saved out";align-items:start}.out{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto}#fab{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.ch{font-size:18px;margin:0 0 12px}
+@media(max-width:820px){.wrap{padding:14px;gap:14px}.card{padding:16px}.intro{padding:16px 14px 0}}
+.req{grid-area:req}.out{grid-area:out}.build{grid-area:build}.saved{grid-area:saved}
+.url{display:flex;flex-wrap:wrap;gap:8px}
+#method{flex:0 0 132px;font-family:var(--monof);font-weight:600}
+#url{flex:1 1 260px;font-family:var(--monof)}
+#url::placeholder{color:#9AA5B1;opacity:1}#url:focus::placeholder{color:transparent}
+.note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.imp{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.err{color:var(--bad);font-size:15px}
+.help{color:var(--mute);font-size:15px;margin:12px 0}
+.fl{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;background:var(--card)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;pointer-events:none}
+.seg label:has(:checked){background:var(--pink);color:#fff;border-color:var(--pink)}
+.seg label:has(:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
+.tick{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 0;cursor:pointer}
+.tick input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--pink);flex:none}
+.tick small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.tick code{color:var(--mute)}
+</style>
+<main class="wrap">
+
+<section class="req card" aria-label="Request">
+  <p class="label">Request</p><h2 class="ch">Method and destination</h2>
+  <div class="url">
+    <label class="fl" for="method" hidden>Method</label>
+    <select id="method" data-b="method" aria-label="Method">
+      <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option>
+    </select>
+    <input id="url" data-b="url" type="url" inputmode="url" placeholder="https://api.example.com/v1/orders" autocomplete="off" spellcheck="false" aria-label="Destination URL">
+  </div>
+  <div class="imp" id="imp" hidden>
+    <label class="fl" for="imptext">Paste a curl command to edit it here</label>
+    <textarea id="imptext" class="mono" rows="5" spellcheck="false" placeholder="curl -X POST https://api.example.com/items -H 'Content-Type: application/json' -d '{&quot;name&quot;:&quot;test&quot;}'"></textarea>
+    <div class="row"><button id="impgo" class="pri" type="button">Import</button><button id="impx" type="button">Cancel</button><span id="imperr" class="err" role="alert"></span></div>
+    <p class="note">Works with commands copied from browser developer tools (Copy as cURL) and API docs. Flags this page does not recognise go into Options → Extra arguments.</p>
+  </div>
+</section>
+
+<style>
+.out{background:var(--term);color:var(--tink);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:14px}
+.out>*{flex-shrink:0}
+.out h2{font-size:18px}
+.out .label{color:#7FC8C8;margin-bottom:-10px}
+.out h3{font-size:18px;margin-top:6px}
+.out .seg label{background:#13294A;border-color:#274468;color:#DFE7F0}
+.out .seg label:has(:checked){background:var(--pink);color:#fff;border-color:var(--pink)}
+.out .togs{display:flex;flex-wrap:wrap;gap:0 18px}
+.out .tick{align-items:center;padding:0}
+.out .tick input{margin:0}
+.out .tick code{color:#7FC8C8;font-size:14px;background:#13294A;border:1px solid #274468;border-radius:5px;padding:1px 5px}
+#cmdbox{margin:0;background:#071528;border:1px solid #274468;border-radius:10px;padding:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto}
+#cmdbox .c{color:#5CC8FF;font-weight:700}#cmdbox .f{color:#7FC8C8}#cmdbox .v{color:#DFE7F0}#cmdbox .u{color:#9FD3FF}#cmdbox .p{color:#E8C96A;font-weight:600}
+.cpy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cpy .pri{min-width:132px;font-size:16px}
+.cpy small{color:#9FB2CC;font-size:13px}
+#warn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#warn li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px;color:#DFE7F0}
+#warn li::before{content:"!";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E8C96A;color:#4A3A08;font-weight:700;font-size:14px}
+#explain{list-style:none;margin:0;padding:0}
+#explain li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid #274468}
+#explain code{color:#7FC8C8;font-size:13px}
+#explain span{color:#B8C6D8;font-size:14px}
+@media(max-width:560px){#explain li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="out" aria-label="Generated command">
+  <p class="label">Output</p>
+  <h2>Your command</h2>
+  <div class="seg" role="radiogroup" aria-label="Terminal">
+    <label><input type="radio" name="sh" value="posix" data-b="out.shell">macOS / Linux</label>
+    <label><input type="radio" name="sh" value="cmd" data-b="out.shell">Windows cmd</label>
+    <label><input type="radio" name="sh" value="pwsh" data-b="out.shell">PowerShell</label>
+  </div>
+  <div class="togs">
+    <label class="tick"><input type="checkbox" id="o-multi" data-b="out.multi"> One option per line</label>
+    <label class="tick"><input type="checkbox" id="o-long" data-b="out.long"> Long flag names</label>
+  </div>
+  <div class="togs" data-show="out.shell=posix">
+    <label class="tick"><input type="checkbox" id="o-json" data-b="out.pretty"><span>Prettify JSON (<code>python3 -m json.tool</code>)</span></label>
+    <label class="tick"><input type="checkbox" id="o-less" data-b="out.less"><span>Pipe to <code>less</code></span></label>
+    <label class="tick" data-show="out.less=true"><input type="checkbox" id="o-err" data-b="out.err"><span>Send errors to <code>less</code> too (<code>2&gt;&amp;1</code>)</span></label>
+  </div>
+  <pre id="cmdbox"><code id="cmd"></code></pre>
+  <div class="cpy"><button id="copy" class="pri" type="button">Copy</button><small>Ctrl + Enter (or ⌘ + Enter) also copies</small></div>
+  <ul id="warn" aria-live="polite" hidden></ul>
+  <h3>What each part does</h3>
+  <ul id="explain"></ul>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:0 0 4px}
+.tabs button{flex:none;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;padding:0 9px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.tabs [aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink);font-weight:600}
+.tabs b{font-size:12px;font-weight:600;background:var(--tealbg);color:var(--pink);border:0;border-radius:99px;padding:0 7px;line-height:20px}
+.kv{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.4fr) auto 44px;grid-template-areas:"c k v f x";gap:8px;align-items:center;margin-bottom:8px}
+.kv .chk{grid-area:c;display:grid;place-items:center;min-height:44px;cursor:pointer}
+.kv .chk input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--pink)}
+.kv [data-f=k]{grid-area:k;font-family:var(--monof)}
+.kv [data-f=v]{grid-area:v;font-family:var(--monof)}
+.kv .ftog{grid-area:f;display:flex;gap:6px;align-items:center;font-size:14px;padding:0 4px}
+.kv .x{grid-area:x;padding:0;font-size:24px;line-height:1;background:none;border-color:transparent;color:var(--mute)}
+.kv:has([data-f=on]:not(:checked)) input:not([type=checkbox]){opacity:.5;text-decoration:line-through}
+@media(max-width:560px){.kv{grid-template-columns:44px minmax(0,1fr) auto 44px;grid-template-areas:"c k f x" ". v v v";padding-bottom:10px;border-bottom:1px solid var(--line)}}
+.add{width:100%;background:none;border-style:dashed;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{border-radius:99px;font-size:14px;padding:0 12px;font-family:var(--monof)}
+.jbar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-bottom:8px}
+.jbar .tick{padding:0;align-items:center}.jbar .tick input{margin:0}
+.stat{font-size:14px;color:var(--mute)}.stat.bad{color:var(--bad)}
+.env{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px}
+</style>
+<section class="build card" aria-label="Request details">
+  <p class="label">Details</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Request details">
+    <button role="tab" id="t-params" data-tab="params" aria-controls="p-params" type="button">Params <b></b></button>
+    <button role="tab" id="t-headers" data-tab="headers" aria-controls="p-headers" type="button">Headers <b></b></button>
+    <button role="tab" id="t-auth" data-tab="auth" aria-controls="p-auth" type="button">Auth <b></b></button>
+    <button role="tab" id="t-body" data-tab="body" aria-controls="p-body" type="button">Body <b></b></button>
+    <button role="tab" id="t-options" data-tab="options" aria-controls="p-options" type="button">Options <b></b></button>
+  </div>
+
+  <div class="pan" id="p-params" role="tabpanel" aria-labelledby="t-params" hidden>
+    <p class="help">Query parameters are added to the URL after <code>?</code>. Special characters are URL-encoded for you (turned into <code>%XX</code> codes so they survive the trip). Untick a row to leave it out without deleting it.</p>
+    <div id="l-params"></div>
+  </div>
+
+  <div class="pan" id="p-headers" role="tabpanel" aria-labelledby="t-headers" hidden>
+    <p class="help">Headers are extra name–value pairs sent with the request, each written as <code>-H 'Name: value'</code>. The body's <code>Content-Type</code> and the <code>Authorization</code> header are added from the Body and Auth tabs. Tap a common one to add it:</p>
+    <div class="chips">
+      <button type="button" data-k="Content-Type" data-v="application/json">Content-Type: json</button>
+      <button type="button" data-k="Accept" data-v="application/json">Accept: json</button>
+      <button type="button" data-k="Accept" data-v="*/*">Accept: */*</button>
+      <button type="button" data-k="User-Agent" data-v="CurlTastic/1.0">User-Agent</button>
+      <button type="button" data-k="Cache-Control" data-v="no-cache">Cache-Control: no-cache</button>
+      <button type="button" data-k="X-Request-ID" data-v="uuid">X-Request-ID (new)</button>
+      <button type="button" data-k="Accept-Language" data-v="en-GB">Accept-Language</button>
+      <button type="button" data-k="Cookie" data-v="session=">Cookie</button>
+      <button type="button" data-k="If-None-Match" data-v="&quot;etag&quot;">If-None-Match</button>
+      <button type="button" data-k="Origin" data-v="https://example.com">Origin</button>
+    </div>
+    <div id="l-headers"></div>
+  </div>
+
+  <div class="pan" id="p-auth" role="tabpanel" aria-labelledby="t-auth" hidden>
+    <div class="seg" role="radiogroup" aria-label="Authentication type">
+      <label><input type="radio" name="at" value="none" data-b="auth.type">None</label>
+      <label><input type="radio" name="at" value="bearer" data-b="auth.type">Bearer token</label>
+      <label><input type="radio" name="at" value="basic" data-b="auth.type">Basic</label>
+      <label><input type="radio" name="at" value="apikey" data-b="auth.type">API key</label>
+    </div>
+    <p class="help" data-show="auth.type=none">No credentials are sent. Pick a type if the API needs you to identify yourself.</p>
+    <div data-show="auth.type=bearer">
+      <p class="help">A bearer token (often a JSON Web Token (JWT) or OAuth access token) is sent as <code>Authorization: Bearer &lt;token&gt;</code>. Anyone holding it gets access, so treat it like a password.</p>
+      <div data-show="auth.useEnv=false"><label class="fl" for="tok">Token</label><textarea id="tok" class="mono" rows="3" data-b="auth.token" spellcheck="false" autocomplete="off" placeholder="Paste your token"></textarea></div>
+    </div>
+    <div data-show="auth.type=basic">
+      <p class="help">Basic authentication sends <code>username:password</code> Base64-encoded in the <code>Authorization</code> header. Base64 is an encoding, not encryption, so only use it over https://. Leave the password blank and curl will ask for it when you run the command, which keeps it out of your shell history.</p>
+      <div class="two">
+        <div><label class="fl" for="user">Username</label><input id="user" data-b="auth.user" autocomplete="off" spellcheck="false"></div>
+        <div data-show="auth.useEnv=false"><label class="fl" for="pass">Password</label><input id="pass" type="password" data-b="auth.pass" autocomplete="off"></div>
+      </div>
+    </div>
+    <div data-show="auth.type=apikey">
+      <p class="help">An Application Programming Interface (API) key identifies your app. Some APIs want it in a header (commonly <code>X-API-Key</code>), others as a query parameter (such as <code>api_key</code>). Your API's documentation says which.</p>
+      <div class="seg" role="radiogroup" aria-label="Send the key in">
+        <label><input type="radio" name="ki" value="header" data-b="auth.keyIn">In a header</label>
+        <label><input type="radio" name="ki" value="query" data-b="auth.keyIn">In the URL query</label>
+      </div>
+      <div class="two">
+        <div><label class="fl" for="kn">Name</label><input id="kn" class="mono" data-b="auth.keyName" autocomplete="off" spellcheck="false"></div>
+        <div data-show="auth.useEnv=false"><label class="fl" for="kval">Key</label><input id="kval" class="mono" data-b="auth.keyValue" autocomplete="off" spellcheck="false"></div>
+      </div>
+    </div>
+    <div class="env" data-show="auth.type=bearer|basic|apikey">
+      <label class="tick"><input type="checkbox" id="useenv" data-b="auth.useEnv"><span>Use an environment variable instead of the secret<small>The command refers to a variable set in your terminal, so the secret never appears in the command or your shell history.</small></span></label>
+      <div data-show="auth.useEnv=true">
+        <label class="fl" for="envn">Variable name</label><input id="envn" class="mono" data-b="auth.envName" autocomplete="off" spellcheck="false">
+        <p class="help">Set it in your terminal first: <code id="envhint"></code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pan" id="p-body" role="tabpanel" aria-labelledby="t-body" hidden>
+    <div class="seg" role="radiogroup" aria-label="Body type">
+      <label><input type="radio" name="bt" value="none" data-b="body.type">None</label>
+      <label><input type="radio" name="bt" value="json" data-b="body.type">JSON</label>
+      <label><input type="radio" name="bt" value="form" data-b="body.type">Form</label>
+      <label><input type="radio" name="bt" value="multi" data-b="body.type">Multipart</label>
+      <label><input type="radio" name="bt" value="raw" data-b="body.type">Raw text</label>
+      <label><input type="radio" name="bt" value="file" data-b="body.type">From file</label>
+    </div>
+    <p class="help" data-show="body.type=none">No body. Usual for GET and DELETE requests.</p>
+    <div data-show="body.type=json">
+      <p class="help">JavaScript Object Notation (JSON) is sent exactly as written. curl gets <code>Content-Type: application/json</code> unless you set your own on the Headers tab.</p>
+      <div class="jbar"><button id="fmt" type="button">Format</button><label class="tick"><input type="checkbox" data-b="body.minify"> Minify in the command</label><span id="jstat" class="stat" aria-live="polite"></span></div>
+      <textarea id="json" class="mono" rows="10" data-b="body.json" spellcheck="false" aria-label="JSON body"></textarea>
+    </div>
+    <div data-show="body.type=form">
+      <p class="help">Sent as <code>name=value&amp;…</code> (<code>application/x-www-form-urlencoded</code>), the format a plain HTML form uses. Values are URL-encoded for you.</p>
+      <div id="l-form"></div>
+    </div>
+    <div data-show="body.type=multi">
+      <p class="help">Sent as <code>multipart/form-data</code>, the format for file uploads. Tick <strong>File</strong> and enter a path to upload a file; the path is relative to the folder you run curl from.</p>
+      <div id="l-multi"></div>
+    </div>
+    <div data-show="body.type=raw">
+      <label class="fl" for="rawt">Content type</label><input id="rawt" class="mono" list="ctl" data-b="body.rawType" autocomplete="off">
+      <label class="fl" for="raw">Body</label><textarea id="raw" class="mono" rows="8" data-b="body.raw" spellcheck="false"></textarea>
+    </div>
+    <div data-show="body.type=file">
+      <p class="help">Sends a file's contents byte for byte with <code>--data-binary @path</code>. Good for large bodies, and the safest choice on Windows, where quoting JSON is awkward.</p>
+      <div class="two">
+        <div><label class="fl" for="bf">File path</label><input id="bf" class="mono" data-b="body.file" placeholder="./payload.json" autocomplete="off" spellcheck="false"></div>
+        <div><label class="fl" for="bft">Content type</label><input id="bft" class="mono" list="ctl" data-b="body.fileType" autocomplete="off"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pan" id="p-options" role="tabpanel" aria-labelledby="t-options" hidden>
+    <div class="opts">
+      <label class="tick"><input type="checkbox" data-b="opts.L"><span>Follow redirects <code>-L</code><small>If the server replies with a redirect (a 3xx status), request the new address.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.i"><span>Show response headers <code>-i</code><small>Print the status line and headers above the body.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.v"><span>Verbose <code>-v</code><small>Show connection details and every header sent and received. Best for debugging.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.s"><span>Silent <code>-s</code><small>Hide the progress meter, for example when piping the reply into jq.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.S"><span>Show errors <code>-S</code><small>With silent on, still print error messages.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.compressed"><span>Compressed <code>--compressed</code><small>Ask for a compressed reply (gzip, deflate, br) and decompress it automatically.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.fail"><span>Fail on errors <code>-f</code><small>Treat 4xx and 5xx statuses as failures (non-zero exit code). Handy in scripts.</small></span></label>
+      <label class="tick"><input type="checkbox" data-b="opts.k"><span>Skip certificate checks <code>-k</code><small>Accept invalid or self-signed Transport Layer Security (TLS) certificates. Local testing only.</small></span></label>
+    </div>
+    <div class="two">
+      <div><label class="fl" for="tmo">Overall time limit (seconds) <code>-m</code></label><input id="tmo" type="number" min="0" step="any" inputmode="decimal" data-b="opts.timeout" placeholder="No limit"></div>
+      <div><label class="fl" for="ctmo">Connection time limit (seconds)</label><input id="ctmo" type="number" min="0" step="any" inputmode="decimal" data-b="opts.connect" placeholder="Default"></div>
+    </div>
+    <label class="fl" for="extra">Extra arguments</label>
+    <textarea id="extra" class="mono" rows="2" data-b="opts.extra" spellcheck="false" placeholder="--http2 --cert client.pem"></textarea>
+    <p class="help">Added at the end exactly as typed, so quote values yourself.</p>
+  </div>
+</section>
+
+<style>
+.saved h2{font-size:18px}
+.saved ul{list-style:none;padding:0;margin:12px 0 0}
+.saved li{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.saved li div{flex:1}
+.saved li strong{display:block;overflow-wrap:anywhere}
+.saved li span{display:block;color:var(--mute);font-size:14px;font-family:var(--monof);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved li.empty{color:var(--mute);font-size:15px}
+.saved .ghost{background:none}
+.srow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.srow input{flex:1 1 200px;width:auto}
+</style>
+<section class="saved card" aria-label="Saved requests">
+  <p class="label">Library</p>
+  <h2>Saved requests</h2>
+  <div class="srow"><input id="sname" placeholder="Name, e.g. Create order (staging)" autocomplete="off" aria-label="Name for this request"><button id="save" class="pri" type="button">Save</button></div>
+  <label class="tick"><input type="checkbox" id="remember"><span>Remember tokens and passwords on this device<small>Off by default: secrets are left out when the page remembers your work. If on, they are kept in this browser's local storage.</small></span></label>
+  <ul id="slist"></ul>
+</section>
+</main>
+
+<style>
+.notice{max-width:1080px;margin:0 auto 28px;display:flex;gap:12px;align-items:flex-start;background:#FFF7E0;border:1px solid #E8C96A;border-left:4px solid #C99413;border-radius:var(--radius);padding:14px 18px;color:#4A3A08;font-size:14px}
+@media(max-width:1120px){.notice{margin:0 20px 28px}}@media(max-width:820px){.notice{margin:0 14px 24px}}
+.nicon{width:22px;height:22px;flex:none;color:#A67A00;margin-top:1px}.nhead{font-weight:700;margin:0 0 4px}.notice ul{margin:0;padding-left:18px}.notice li+li{margin-top:2px}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+</style>
+<aside class="notice" aria-label="Please read before use"><svg class="nicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><p class="nhead">Please read before use</p><ul><li>Everything runs in your browser. This page only writes the command and never sends a request; you run it in your own terminal.</li><li>Your work and saved requests are kept in this browser only. Tokens and passwords are left out unless you choose to remember them.</li><li>Built with AI assistance and not formally security tested. Read a command before you run it, especially one you imported.</li></ul></div></aside>
+<button id="fab" class="pri" type="button">Copy command</button>
+
+<datalist id="hn"><option>Accept</option><option>Accept-Encoding</option><option>Accept-Language</option><option>Authorization</option><option>Cache-Control</option><option>Content-Type</option><option>Cookie</option><option>If-Match</option><option>If-None-Match</option><option>Idempotency-Key</option><option>Origin</option><option>Referer</option><option>User-Agent</option><option>X-API-Key</option><option>X-Request-ID</option><option>X-Forwarded-For</option></datalist>
+<datalist id="ctl"><option>application/json</option><option>application/xml</option><option>text/plain</option><option>text/csv</option><option>text/xml</option><option>application/x-www-form-urlencoded</option><option>application/octet-stream</option><option>application/graphql</option><option>application/x-ndjson</option></datalist>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const row=(k='',v='',on=true,file=false)=>({on,k,v,file});
+const blank=()=>({method:'GET',url:'',params:[],headers:[],
+  auth:{type:'none',token:'',user:'',pass:'',keyName:'X-API-Key',keyValue:'',keyIn:'header',useEnv:false,envName:'API_TOKEN'},
+  body:{type:'none',json:'',minify:true,raw:'',rawType:'text/plain',form:[],multi:[],file:'',fileType:'application/octet-stream'},
+  opts:{L:false,i:false,v:false,s:false,S:false,compressed:false,fail:false,k:false,timeout:'',connect:'',extra:''},
+  out:{shell:'posix',multi:true,long:false,less:false,err:false,pretty:false}});
+const merge=(a,b)=>{for(const k in b){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object')merge(a[k],v);else if(v!==undefined)a[k]=v}return a};
+
+let remember=!!LS.get('cb.remember');
+const stored=LS.get('ct.cur');
+let S=merge(blank(),stored||{});
+let isSample=false;
+let saved=LS.get('cb.saved')||[];
+const get=p=>p.split('.').reduce((o,k)=>o[k],S);
+const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v};
+const strip=s=>{const c=clone(s);if(!remember){c.auth.token='';c.auth.pass='';c.auth.keyValue=''}return c};
+const envName=()=>(S.auth.envName||'').trim().replace(/[^A-Za-z0-9_]/g,'_')||'API_TOKEN';
+
+const HDESC={'content-type':'Tells the server what format the body is in.','accept':'Tells the server which reply formats you can handle.','user-agent':'Identifies the program making the request.','cache-control':'Controls caching; no-cache asks for a fresh copy rather than a stored one.','x-request-id':'A unique ID so you can find this request in server logs.','accept-encoding':'Lists compression formats you accept. (--compressed also decompresses the reply.)','accept-language':'Your preferred languages for the reply.','origin':'The site the request says it comes from; used in Cross-Origin Resource Sharing (CORS) checks.','if-none-match':'Only send the resource if its ETag (version tag) differs; otherwise the server replies 304 Not Modified.','if-match':'Only act if the resource still has this ETag (version tag), to avoid overwriting someone else\'s change.','cookie':'Sends cookies, such as a session ID.','authorization':'Sends credentials for the server to check.','referer':'The page the request came from.','x-api-key':'An API key that identifies your app.','idempotency-key':'A unique key so the server does not repeat the action if you retry.','x-forwarded-for':'The original client address, normally set by proxies.'};
+
+/* quoting for each terminal; parts may include {env:'NAME'} */
+function q(parts,sh){
+  if(typeof parts==='string')parts=[{s:parts}];
+  const lit=parts.map(p=>p.s||'').join('');
+  if(!parts.some(p=>p.env)){
+    if(sh==='posix')return /^[A-Za-z0-9_\-.,:\/@+%][A-Za-z0-9_\-.,:\/@=+%]*$/.test(lit)?lit:"'"+lit.replace(/'/g,"'\\''")+"'";
+    if(/^[A-Za-z0-9_\-.:\/=+]+$/.test(lit))return lit;
+    return sh==='cmd'?'"'+lit.replace(/"/g,'\\"')+'"':"'"+lit.replace(/'/g,"''")+"'";
+  }
+  return '"'+parts.map(p=>{
+    if(p.env)return sh==='posix'?'${'+p.env+'}':sh==='cmd'?'%'+p.env+'%':'$env:'+p.env;
+    const s=p.s||'';
+    return sh==='posix'?s.replace(/[\\"$`]/g,'\\$&'):sh==='cmd'?s.replace(/"/g,'\\"'):s.replace(/[`"$]/g,'`$&');
+  }).join('')+'"';
+}
+
+function build(){
+  const sh=S.out.shell,lg=S.out.long,a=[],w=[],b=S.body,au=S.auth,o=S.opts,m=S.method;
+  const add=(sf,lf,val,desc)=>a.push({f:lg||!sf?lf:sf,val,desc});
+  const env=envName();
+  const sec=(pre,v)=>au.useEnv?[{s:pre},{env}]:[{s:pre+v}];
+  const has=b.type!=='none';
+  const uh=S.headers.filter(h=>h.on&&h.k.trim());
+  const hasH=n=>uh.some(h=>h.k.trim().toLowerCase()===n);
+
+  if(m==='HEAD'){add('-I','--head',null,'Send a HEAD request: fetch the response headers only, with no body.');if(has)w.push('A HEAD request cannot carry a body, so curl will refuse this. Remove the body or change the method.')}
+  else if(!((m==='GET'&&!has)||(m==='POST'&&has)))add('-X','--request',m,`Use the ${m} method.`+(m==='POST'?'':''));
+  if(m==='GET'&&has)w.push('This GET request has a body. Many servers ignore bodies on GET, so check that your API expects one.');
+
+  if(o.L)add('-L','--location',null,'Follow redirects (3xx replies) to the new address.');
+  if(o.i)add('-i','--include',null,'Print the response status line and headers before the body.');
+  if(o.v)add('-v','--verbose',null,'Show connection details and every header sent and received.');
+  if(o.s)add('-s','--silent',null,'Hide the progress meter and error messages.');
+  if(o.S)add('-S','--show-error',null,'Still show error messages while silent.');
+  if(o.compressed)add(null,'--compressed',null,'Ask for a compressed reply and decompress it automatically.');
+  if(o.fail)add('-f','--fail',null,'Exit with an error code when the server replies with 400 or above.');
+  if(o.k){add('-k','--insecure',null,'Skip Transport Layer Security (TLS) certificate checks.');w.push('Certificate checks are off (-k). Use this only for local or test servers.')}
+  if(String(o.timeout).trim())add('-m','--max-time',String(o.timeout).trim(),`Give up if the whole request takes longer than ${o.timeout} seconds.`);
+  if(String(o.connect).trim())add(null,'--connect-timeout',String(o.connect).trim(),`Give up if connecting takes longer than ${o.connect} seconds.`);
+
+  let keyQ=false;
+  if(au.type==='bearer'){
+    if(!au.useEnv&&!au.token.trim())w.push('The bearer token is empty. Add it on the Auth tab.');
+    add('-H','--header',sec('Authorization: Bearer ',au.token.trim()),'Send your bearer token in the Authorization header so the server knows who you are.');
+    if(hasH('authorization'))w.push('There is an Authorization header on the Headers tab as well as on the Auth tab; the server will receive both.');
+  }
+  if(au.type==='basic'){
+    if(!au.user.trim())w.push('The username is empty.');
+    if(au.useEnv)add('-u','--user',[{s:au.user+':'},{env}],'Basic authentication, with the password taken from the environment variable.');
+    else if(!au.pass)add('-u','--user',au.user,'Basic authentication. No password is given, so curl will ask for it when you run the command.');
+    else add('-u','--user',au.user+':'+au.pass,'Basic authentication: curl sends username:password Base64-encoded in an Authorization header.');
+  }
+  if(au.type==='apikey'){
+    const n=au.keyName.trim()||'X-API-Key';
+    if(!au.useEnv&&!au.keyValue.trim())w.push('The API key is empty.');
+    if(au.keyIn==='header')add('-H','--header',sec(n+': ',au.keyValue.trim()),'Send your API key in a header.');else keyQ=n;
+  }
+  if(!au.useEnv&&((au.type==='bearer'&&au.token.trim())||(au.type==='basic'&&au.pass)||(au.type==='apikey'&&au.keyValue.trim())))
+    w.push('Your secret appears in plain text in this command and will be kept in your shell history. Tick "Use an environment variable" on the Auth tab to avoid this.');
+
+  for(const h of uh){const k=h.k.trim(),v=h.v;
+    add('-H','--header',v===''?k+';':k+': '+v,(v===''?'Send this header with an empty value. ':'')+(HDESC[k.toLowerCase()]||'Sends a custom header.'));}
+  const ct=t=>{if(!hasH('content-type'))add('-H','--header','Content-Type: '+t,`Tells the server the body is ${t} (added automatically from the Body tab).`)};
+
+  if(b.type==='json'){
+    let txt=b.json;
+    try{const p=JSON.parse(b.json);if(b.minify)txt=JSON.stringify(p)}catch(e){w.push(b.json.trim()?'The JSON body is not valid, so it is sent exactly as typed.':'The JSON body is empty.')}
+    ct('application/json');
+    add(null,'--data-raw',txt,'Send this text as the request body, exactly as written.');
+  }
+  if(b.type==='form'){
+    const r=b.form.filter(x=>x.on&&x.k.trim());if(!r.length)w.push('The form has no fields yet.');
+    r.forEach(x=>add(null,'--data-urlencode',x.k.trim()+'='+x.v,`Form field "${x.k.trim()}". curl URL-encodes the value and sends the body as application/x-www-form-urlencoded.`));
+  }
+  if(b.type==='multi'){
+    const r=b.multi.filter(x=>x.on&&x.k.trim());if(!r.length)w.push('The multipart form has no fields yet.');
+    if(hasH('content-type'))w.push('Remove the Content-Type header: curl sets multipart/form-data with the boundary marker it needs.');
+    r.forEach(x=>x.file?add('-F','--form',x.k.trim()+'=@'+x.v.trim(),`Upload the file at "${x.v.trim()}" as form field "${x.k.trim()}".`)
+      :add(null,'--form-string',x.k.trim()+'='+x.v,`Text field "${x.k.trim()}" in a multipart form, sent literally.`));
+  }
+  if(b.type==='raw'){ct(b.rawType.trim()||'text/plain');add(null,'--data-raw',b.raw,'Send this text as the request body, exactly as written.')}
+  if(b.type==='file'){
+    if(!b.file.trim())w.push('Enter a file path for the body.');
+    ct(b.fileType.trim()||'application/octet-stream');
+    add(null,'--data-binary','@'+b.file.trim(),'Send the contents of this file as the body, byte for byte. The path is relative to the folder you run curl from.');
+  }
+
+  const base=S.url.trim();
+  if(!base)w.push('Add a destination URL.');
+  else if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(base))w.push('The URL has no scheme (such as https://), so curl will assume http://.');
+  else if(/^http:\/\//i.test(base)&&au.type!=='none'&&!/^http:\/\/(localhost|127\.|\[::1\])/i.test(base))w.push('Credentials over http:// travel unencrypted. Use https:// if the server supports it.');
+  const qs=S.params.filter(p=>p.on&&p.k.trim()).map(p=>encodeURIComponent(p.k.trim())+'='+encodeURIComponent(p.v));
+  let str=base;if(qs.length)str+=(str.includes('?')?'&':'?')+qs.join('&');
+  let parts=[{s:str}];
+  if(keyQ){const pre=str+(str.includes('?')?'&':'?')+encodeURIComponent(keyQ)+'=';parts=au.useEnv?[{s:pre},{env}]:[{s:pre+encodeURIComponent(au.keyValue.trim())}]}
+  if(base)a.push({f:null,val:parts,url:true,desc:'The destination URL'+(qs.length||keyQ?', with query parameters URL-encoded and added after the ?':'')+'.'});
+
+  if(o.extra.trim())a.push({raw:o.extra.trim().replace(/\s*\n\s*/g,' '),desc:'Extra arguments, added exactly as you typed them.'});
+
+  const vals=a.flatMap(x=>x.val==null?[]:typeof x.val==='string'?[x.val]:x.val.map(p=>p.s||''));
+  if(sh!=='posix'&&vals.some(v=>v.includes('\n')))w.push('This terminal cannot keep line breaks inside a value. Tick "Minify in the command" for JSON, or use Body → From file.');
+  if(sh==='pwsh'&&vals.some(v=>v.includes('"')))w.push('Windows PowerShell 5.1 strips double quotes from values passed to curl.exe. Use PowerShell 7.3 or later, or send the body from a file.');
+  if(sh==='cmd'&&vals.some(v=>v.includes('"')&&/[&|<>^]/.test(v)))w.push('cmd may misread values that contain both double quotes and & | < > ^. If the command fails, send the body from a file.');
+  const LE=S.out.less&&S.out.err;
+  if(sh==='posix'&&(S.out.less||S.out.pretty)&&!o.s)w.push('curl shows a progress meter when its output is piped'+(LE?', and 2>&1 sends it into less':'')+'. Tick Silent (-s) on the Options tab to hide it'+(LE?' (add Show errors (-S) to keep error messages).':'.'));
+  if(sh==='posix'&&S.out.pretty){
+    if(o.i)w.push('Show response headers (-i) puts the headers in front of the JSON, so json.tool will fail. Untick it, or use Verbose (-v), which sends headers to stderr instead.');
+    if(m==='HEAD')w.push('A HEAD reply has no body, so json.tool has nothing to format.');
+  }
+  return {a,w,sh};
+}
+
+let TEXT='';
+function out(){
+  const {a,w,sh}=build();
+  const c0=sh==='pwsh'?'curl.exe':'curl';
+  const P=a.map(x=>{const v=x.val==null?null:q(x.val,sh);
+    const t=x.raw!=null?x.raw:[x.f,v].filter(z=>z!=null).join(' ');
+    const h=x.raw!=null?`<span class="v">${esc(x.raw)}</span>`:[x.f?`<span class="f">${esc(x.f)}</span>`:'',v!=null?`<span class="${x.url?'u':'v'}">${esc(v)}</span>`:''].filter(Boolean).join(' ');
+    return {t,h,d:x.desc}});
+  const sp=S.out.multi?{posix:' \\\n  ',cmd:' ^\n  ',pwsh:' `\n  '}[sh]:' ';
+  const px=sh==='posix',L=px&&S.out.less,J=px&&S.out.pretty,E=L&&S.out.err,G=J&&E,pipe=[];
+  if(J)pipe.push({t:'| python3 -m json.tool',d:'Pass the response to Python\'s built-in JSON formatter, which indents it so it is easy to read. Needs python3, and stops with an error if the response is not valid JSON.'});
+  if(E)pipe.push({t:G?') 2>&1':'2>&1',d:G?'Close the group and send standard error (stderr: error messages, plus the details from Verbose) from both curl and Python to standard output (stdout), so it all reaches less.':'Send standard error (stderr: error messages, plus the details from Verbose) to the same place as standard output (stdout), so they reach less as well.'});
+  if(L)pipe.push({t:'| less',d:'Pass the output to less, a viewer you can scroll through. Space or b pages down and up, / searches, q quits.'});
+  const jn=x=>(S.out.multi&&x.t[0]==='|'?sp:' ');
+  const tail=pipe.map(x=>jn(x)+x.t).join(''),tailH=pipe.map(x=>esc(jn(x))+`<span class="p">${esc(x.t)}</span>`).join('');
+  TEXT=(G?'( ':'')+[c0,...P.map(p=>p.t)].join(sp)+tail;
+  $('#cmd').innerHTML=(G?'<span class="p">(</span> ':'')+[`<span class="c">${c0}</span>`,...P.map(p=>p.h)].join(esc(sp))+tailH;
+  $('#warn').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('');$('#warn').hidden=!w.length;
+  const tr=s=>s.length>64?s.slice(0,61)+'…':s;
+  const first={t:c0,d:sh==='pwsh'?'The real curl program. In Windows PowerShell 5.1, plain "curl" is a shortcut for a different command, so curl.exe is used.':'The curl program: it sends a request to a URL and prints the reply.'};
+  $('#explain').innerHTML=[...(G?[{t:'(',d:'Start a group, so that 2>&1 can collect messages from both curl and Python without sending them through the JSON formatter.'}]:[]),first,...P,...pipe].map(p=>`<li><code>${esc(tr(p.t))}</code><span>${esc(p.d)}</span></li>`).join('');
+}
+
+function counts(){
+  const n=l=>l.filter(r=>r.on&&r.k.trim()).length,o=S.opts;
+  const on=['L','i','v','s','S','compressed','fail','k'].filter(k=>o[k]).length+(String(o.timeout).trim()?1:0)+(String(o.connect).trim()?1:0)+(o.extra.trim()?1:0);
+  const lab={params:n(S.params)||'',headers:n(S.headers)||'',auth:{none:'',bearer:'Bearer',basic:'Basic',apikey:'Key'}[S.auth.type],body:{none:'',json:'JSON',form:'Form',multi:'Multipart',raw:'Raw',file:'File'}[S.body.type],options:on||''};
+  for(const k in lab){const e=$(`#t-${k} b`);e.textContent=lab[k]||'';e.hidden=!lab[k]}
+}
+function jsonStat(){
+  const e=$('#jstat'),t=S.body.json;
+  if(!t.trim()){e.textContent='Empty';e.className='stat';return}
+  try{JSON.parse(t);e.textContent='Valid JSON';e.className='stat'}catch(x){e.textContent='Not valid JSON: '+x.message;e.className='stat bad'}
+}
+function envHint(){const n=envName(),sh=S.out.shell;$('#envhint').textContent=sh==='posix'?`export ${n}='your-secret'`:sh==='cmd'?`set ${n}=your-secret`:`$env:${n} = 'your-secret'`}
+
+function kv(p,list,o){
+  return list.map((r,i)=>`<div class="kv" data-p="${p}" data-i="${i}">
+<label class="chk" title="Include this row"><input type="checkbox" data-f="on" ${r.on?'checked':''} aria-label="Include row"></label>
+<input data-f="k" value="${esc(r.k)}" placeholder="${o.kp}" aria-label="${o.kp}" ${o.list?`list="${o.list}"`:''} autocomplete="off" spellcheck="false">
+<input data-f="v" value="${esc(r.v)}" placeholder="${r.file?'Path, e.g. ./photo.jpg':'Value'}" aria-label="Value" autocomplete="off" spellcheck="false">
+${o.file?`<label class="chk ftog"><input type="checkbox" data-f="file" ${r.file?'checked':''}> File</label>`:''}
+<button class="x" type="button" data-del aria-label="Remove row">×</button></div>`).join('')+`<button class="add" type="button" data-add="${p}">+ Add ${o.noun}</button>`;
+}
+function lists(){
+  $('#l-params').innerHTML=kv('params',S.params,{kp:'Parameter',noun:'parameter'});
+  $('#l-headers').innerHTML=kv('headers',S.headers,{kp:'Header name',list:'hn',noun:'header'});
+  $('#l-form').innerHTML=kv('body.form',S.body.form,{kp:'Field',noun:'field'});
+  $('#l-multi').innerHTML=kv('body.multi',S.body.multi,{kp:'Field',noun:'field',file:true});
+}
+function shows(){$$('[data-show]').forEach(el=>{const[p,v]=el.dataset.show.split('=');el.hidden=!v.split('|').includes(String(get(p)))})}
+function fill(){
+  $$('[data-b]').forEach(el=>{const v=get(el.dataset.b);
+    if(el.type==='radio')el.checked=el.value===v;else if(el.type==='checkbox')el.checked=!!v;else if(el.value!==String(v??''))el.value=v??''});
+  shows();
+}
+
+let pt;
+function persist(){clearTimeout(pt);if(isSample)return;pt=setTimeout(()=>LS.set('ct.cur',strip(S)),300)}
+let U=[],last=JSON.stringify(S),ut;
+function commit(){const n=JSON.stringify(S);if(n!==last){U.push(last);if(U.length>80)U.shift();last=n}$('#undo').disabled=!U.length}
+function snap(now){clearTimeout(ut);if(now)commit();else ut=setTimeout(commit,600)}
+function undo(){clearTimeout(ut);commit();if(!U.length)return;last=U.pop();S=merge(blank(),JSON.parse(last));lists();fill();update(true);$('#undo').disabled=!U.length}
+function touched(){}
+function update(quiet){out();counts();jsonStat();envHint();persist();if(!quiet)snap()}
+function edit(fn){fn();touched();lists();fill();update(true);snap(true)}
+
+function tab(n){
+  $$('[role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===n)));
+  $$('.pan').forEach(p=>p.hidden=p.id!=='p-'+n);LS.set('cb.tab',n);
+}
+function flash(el,t,orig){el.textContent=t;setTimeout(()=>el.textContent=orig,1600)}
+function copy(){
+  const ok=()=>{flash($('#copy'),'Copied','Copy');flash($('#fab'),'Copied','Copy command')};
+  const bad=()=>{const r=document.createRange();r.selectNodeContents($('#cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    let done=false;try{done=document.execCommand('copy')}catch(e){}
+    if(done)ok();else{flash($('#copy'),'Selected: press Ctrl+C','Copy');flash($('#fab'),'Selected: press Ctrl+C','Copy command')}};
+  try{navigator.clipboard.writeText(TEXT).then(ok,bad)}catch(e){bad()}
+}
+const uuid=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
+
+/* import */
+function tokens(str){
+  str=str.replace(/\\\r?\n|\^\r?\n|`\r?\n/g,' ');
+  const out=[];let cur='',inT=false,i=0;
+  while(i<str.length){const c=str[i];
+    if(/\s/.test(c)){if(inT){out.push(cur);cur='';inT=false}i++;continue}
+    inT=true;
+    if(c==='$'&&str[i+1]==="'"){i+=2;while(i<str.length&&str[i]!=="'"){if(str[i]==='\\'&&i+1<str.length){const n=str[i+1];cur+=({n:'\n',t:'\t',r:'\r','\\':'\\',"'":"'",'"':'"'})[n]??('\\'+n);i+=2}else cur+=str[i++]}i++;continue}
+    if(c==="'"){const j=str.indexOf("'",i+1),e=j<0?str.length:j;cur+=str.slice(i+1,e);i=e+1;continue}
+    if(c==='"'){i++;while(i<str.length&&str[i]!=='"'){if(str[i]==='\\'&&i+1<str.length&&'"\\$`'.includes(str[i+1])){cur+=str[i+1];i+=2}else cur+=str[i++]}i++;continue}
+    if(c==='\\'&&i+1<str.length){cur+=str[i+1];i+=2;continue}
+    cur+=c;i++}
+  if(inT)out.push(cur);return out;
+}
+const dec=x=>{try{return decodeURIComponent(x.replace(/\+/g,' '))}catch(e){return x}};
+function parseCurl(str){
+  const t=tokens(str.trim());
+  if(/^curl(\.exe)?$/i.test(t[0]||''))t.shift();
+  if(!t.length)throw new Error('Paste a curl command first.');
+  const s=blank();s.out=clone(S.out);s.opts.L=false;
+  const T=new Set(['-X','--request','-H','--header','-d','--data','--data-raw','--data-binary','--data-ascii','--data-urlencode','--json','-F','--form','--form-string','-u','--user','-m','--max-time','--connect-timeout','--url','-A','--user-agent','-e','--referer','-b','--cookie','--oauth2-bearer']);
+  const B={'-L':'L','--location':'L','-i':'i','--include':'i','-v':'v','--verbose':'v','-s':'s','--silent':'s','-S':'S','--show-error':'S','--compressed':'compressed','-f':'fail','--fail':'fail','-k':'k','--insecure':'k'};
+  const ex=[],data=[];let url='',X=false,G=false,ct=null,unk=-9;
+  for(let i=0;i<t.length;i++){
+    let a=t[i],v;
+    if(a.startsWith('--')&&a.includes('=')){const k=a.slice(0,a.indexOf('='));if(T.has(k)){v=a.slice(k.length+1);a=k}}
+    else if(/^-[A-Za-z]./.test(a)){const f=a.slice(0,2);if(T.has(f)){v=a.slice(2);a=f}else if([...a.slice(1)].every(c=>B['-'+c])){for(const c of a.slice(1))s.opts[B['-'+c]]=true;continue}}
+    if(B[a]){s.opts[B[a]]=true;continue}
+    if(a==='-I'||a==='--head'){s.method='HEAD';X=true;continue}
+    if(a==='-G'||a==='--get'){G=true;continue}
+    if(T.has(a)){
+      if(v===undefined)v=t[++i]??'';
+      const eq=v.indexOf('='),col=v.indexOf(':');
+      switch(a){
+        case'-X':case'--request':s.method=v.toUpperCase();X=true;break;
+        case'-H':case'--header':{const k=(col<0?v.replace(/;$/,''):v.slice(0,col)).trim(),val=col<0?'':v.slice(col+1).trim();
+          if(/^authorization$/i.test(k)&&/^bearer\s/i.test(val)){s.auth.type='bearer';s.auth.token=val.replace(/^bearer\s+/i,'')}
+          else{if(/^content-type$/i.test(k))ct=val;s.headers.push(row(k,val))}break}
+        case'--json':ct=ct||'application/json';data.push({v,raw:true});break;
+        case'-d':case'--data':case'--data-binary':case'--data-ascii':case'--data-raw':data.push({v,raw:a==='--data-raw'});break;
+        case'--data-urlencode':s.body.form.push(eq<0?row(v,''):row(v.slice(0,eq),v.slice(eq+1)));break;
+        case'-F':case'--form':case'--form-string':{const k=eq<0?v:v.slice(0,eq),val=eq<0?'':v.slice(eq+1),f=a!=='--form-string'&&val.startsWith('@');s.body.multi.push(row(k,f?val.slice(1):val,true,f));break}
+        case'-u':case'--user':s.auth.type='basic';s.auth.user=col<0?v:v.slice(0,col);s.auth.pass=col<0?'':v.slice(col+1);break;
+        case'-m':case'--max-time':s.opts.timeout=v;break;
+        case'--connect-timeout':s.opts.connect=v;break;
+        case'--url':url=v;break;
+        case'-A':case'--user-agent':s.headers.push(row('User-Agent',v));break;
+        case'-e':case'--referer':s.headers.push(row('Referer',v));break;
+        case'-b':case'--cookie':s.headers.push(row('Cookie',v));break;
+        case'--oauth2-bearer':s.auth.type='bearer';s.auth.token=v;break;
+      }
+      continue;
+    }
+    if(a.startsWith('-')){ex.push(a);unk=i;continue}
+    if(unk===i-1&&!/:\/\//.test(a)){ex[ex.length-1]+=' '+q(a,'posix');continue}
+    if(!url)url=a;else ex.push(q(a,'posix'));
+  }
+  if(data.length){
+    const txt=data.map(d=>d.v).join('&');
+    const drop=()=>{s.headers=s.headers.filter(h=>!/^content-type$/i.test(h.k))};
+    const ctl=(ct||'').toLowerCase();
+    if(G)txt.split('&').filter(Boolean).forEach(p=>{const e=p.indexOf('=');s.params.push(row(dec(e<0?p:p.slice(0,e)),e<0?'':dec(p.slice(e+1))))});
+    else if(data.length===1&&!data[0].raw&&txt.startsWith('@')){s.body.type='file';s.body.file=txt.slice(1);if(ct){s.body.fileType=ct;drop()}}
+    else{
+      let j;const isJ=/^\s*[\[{]/.test(txt)&&(()=>{try{j=JSON.parse(txt);return true}catch(e){return false}})();
+      if(isJ&&(!ct||ctl.includes('json'))){s.body.type='json';s.body.json=JSON.stringify(j,null,2);drop()}
+      else if(ct&&!ctl.includes('x-www-form-urlencoded')){s.body.type='raw';s.body.raw=txt;s.body.rawType=ct;drop()}
+      else if(/^[^=&]+=[^&]*(&[^=&]+=[^&]*)*$/.test(txt)){s.body.type='form';s.body.form=txt.split('&').map(p=>{const e=p.indexOf('=');return row(dec(p.slice(0,e)),dec(p.slice(e+1)))}).concat(s.body.form);drop()}
+      else{s.body.type='raw';s.body.raw=txt;s.body.rawType=ct||'application/x-www-form-urlencoded';drop()}
+    }
+  }
+  if(s.body.type==='none'&&s.body.form.length)s.body.type='form';
+  if(s.body.type==='none'&&s.body.multi.length)s.body.type='multi';
+  if(!X)s.method=G||s.body.type==='none'?'GET':'POST';
+  const qi=url.indexOf('?');
+  if(qi>=0){const hs=url.indexOf('#',qi),qs=url.slice(qi+1,hs<0?undefined:hs);
+    s.params=qs.split('&').filter(Boolean).map(p=>{const e=p.indexOf('=');return row(dec(e<0?p:p.slice(0,e)),e<0?'':dec(p.slice(e+1)))}).concat(s.params);
+    url=url.slice(0,qi)+(hs<0?'':url.slice(hs));}
+  if(!url)throw new Error('No URL found in that command.');
+  s.url=url;s.opts.extra=ex.join(' ');
+  return s;
+}
+
+/* saved */
+function savedList(){
+  $('#slist').innerHTML=saved.length?saved.map((x,i)=>`<li><div><strong>${esc(x.name)}</strong><span>${esc(x.s.method)} ${esc(x.s.url||'no URL')}</span></div><button type="button" data-load="${i}">Load</button><button type="button" class="ghost" data-rm="${i}">Delete</button></li>`).join('')
+    :'<li class="empty">Nothing saved yet. Name the current request and press Save to keep it for later.</li>';
+}
+function save(){
+  const n=$('#sname').value.trim()||`${S.method} ${S.url.trim()||'untitled'}`;
+  saved=saved.filter(x=>x.name!==n);saved.unshift({name:n,at:Date.now(),s:strip(S)});
+  LS.set('cb.saved',saved);$('#sname').value='';savedList();flash($('#save'),'Saved','Save');
+}
+function load(i){
+  const cur=S.auth,s=merge(blank(),clone(saved[i].s));
+  if(s.auth.type===cur.type){if(!s.auth.token)s.auth.token=cur.token;if(!s.auth.pass)s.auth.pass=cur.pass;if(!s.auth.keyValue)s.auth.keyValue=cur.keyValue}
+  edit(()=>{S=s});
+}
+
+/* events */
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='remember'){remember=t.checked;LS.set('cb.remember',remember);saved=saved.map(x=>({...x,s:strip(x.s)}));LS.set('cb.saved',saved);persist();return}
+  const r=t.closest('.kv');
+  if(r){const p=r.dataset.p,i=+r.dataset.i,f=t.dataset.f;if(!f)return;get(p)[i][f]=t.type==='checkbox'?t.checked:t.value;
+    if(f==='file'){lists();$(`.kv[data-p="${p}"][data-i="${i}"] [data-f=file]`)?.focus()}}
+  else if(t.dataset.b){set(t.dataset.b,t.type==='checkbox'?t.checked:t.value);if(t.type==='radio'||t.type==='checkbox')shows()}
+  else return;
+  touched();update();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.add){const p=t.dataset.add;edit(()=>get(p).push(row()));const rs=$$(`.kv[data-p="${p}"]`);rs[rs.length-1]?.querySelector('[data-f=k]').focus();return}
+  if(t.hasAttribute('data-del')){const r=t.closest('.kv');edit(()=>get(r.dataset.p).splice(+r.dataset.i,1));return}
+  if(t.dataset.tab){tab(t.dataset.tab);return}
+  if(t.dataset.k){const k=t.dataset.k,v=t.dataset.v==='uuid'?uuid():t.dataset.v;
+    edit(()=>{const h=S.headers.find(x=>x.k.trim().toLowerCase()===k.toLowerCase());if(h){h.v=v;h.on=true}else S.headers.push(row(k,v))});return}
+  if(t.dataset.load){load(+t.dataset.load);return}
+  if(t.dataset.rm){
+    if(t.dataset.armed){saved.splice(+t.dataset.rm,1);LS.set('cb.saved',saved);savedList()}
+    else{t.dataset.armed='1';t.textContent='Confirm delete';setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent='Delete'}},3000)}
+    return}
+  switch(t.id){
+    case'copy':case'fab':copy();break;
+    case'undo':undo();break;
+    case'new':edit(()=>{const o=S.out;S=blank();S.out=o});tab('headers');$('#url').focus();break;
+    case'fmt':try{S.body.json=JSON.stringify(JSON.parse(S.body.json),null,2);touched();fill();update()}catch(x){jsonStat()}break;
+    case'impbtn':{const p=$('#imp');p.hidden=!p.hidden;if(!p.hidden)$('#imptext').focus();break}
+    case'impx':$('#imp').hidden=true;$('#imperr').textContent='';break;
+    case'impgo':try{const s=parseCurl($('#imptext').value);edit(()=>{S=s});$('#imp').hidden=true;$('#imptext').value='';$('#imperr').textContent=''}catch(x){$('#imperr').textContent=x.message}break;
+    case'save':save();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  const mod=e.ctrlKey||e.metaKey;
+  if(mod&&e.key==='Enter'){e.preventDefault();copy()}
+  else if(mod&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!e.target.matches('input,textarea,select')){e.preventDefault();undo()}
+});
+$('#tabs').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const b=$$('[role=tab]'),i=b.findIndex(x=>x.getAttribute('aria-selected')==='true'),n=b[(i+(e.key==='ArrowRight'?1:b.length-1))%b.length];
+  tab(n.dataset.tab);n.focus();
+});
+
+/* start */
+$('#remember').checked=remember;
+tab(LS.get('cb.tab')||'params');
+lists();fill();update(true);savedList();
+}
+</script>
+</body>
+</html>
