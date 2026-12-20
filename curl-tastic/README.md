@@ -71,20 +71,20 @@ An **Extra arguments** box adds anything else to the end of the command exactly 
 - **One option per line:** splits the command across lines with the right continuation character (`\`, `^` or `` ` ``).
 - **Long flag names:** for example `--header` instead of `-H`.
 - **Pipe options (macOS / Linux only):**
-  - **Prettify JSON:** adds `| python3 -m json.tool` to indent the response. Needs Python 3.
+  - **JSON prettify:** adds `| jq .` to indent the response. Needs jq (`brew install jq` on macOS, `sudo apt install jq` on Debian or Ubuntu).
   - **Pipe to `less`:** adds `| less` so you can scroll through long output.
-  - **Send errors to `less` too:** adds `2>&1` so error messages and Verbose output reach `less`. When combined with Prettify JSON, curl and Python are grouped in brackets so those messages skip the JSON formatter:
+  - **Send errors to `less` too:** adds `2>&1` so error messages and Verbose output reach `less`. When combined with JSON prettify, curl and jq are grouped in brackets so those messages skip the JSON formatter:
 
     ```
     ( curl \
       https://api.example.com/v1/orders \
-      | python3 -m json.tool ) 2>&1 \
+      | jq . ) 2>&1 \
       | less
     ```
 
 - **Copy button:** or press Ctrl + Enter (⌘ + Enter on a Mac).
 - **What each part does:** a plain-English line for every part of the command.
-- **Warnings:** for example a missing URL, invalid JSON, a secret shown in plain text, certificate checks turned off, `-i` used with Prettify JSON, or quoting problems in Windows terminals.
+- **Warnings:** for example a missing URL, invalid JSON, a secret shown in plain text, certificate checks turned off, `-i` used with JSON prettify, or quoting problems in Windows terminals.
 
 ### Import
 

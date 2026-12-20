@@ -137,7 +137,7 @@ button:disabled{opacity:.45;cursor:default}
     <label class="tick"><input type="checkbox" id="o-long" data-b="out.long"> Long flag names</label>
   </div>
   <div class="togs" data-show="out.shell=posix">
-    <label class="tick"><input type="checkbox" id="o-json" data-b="out.pretty"><span>Prettify JSON (<code>python3 -m json.tool</code>)</span></label>
+    <label class="tick"><input type="checkbox" id="o-json" data-b="out.pretty"><span>JSON prettify</span></label>
     <label class="tick"><input type="checkbox" id="o-less" data-b="out.less"><span>Pipe to <code>less</code></span></label>
     <label class="tick" data-show="out.less=true"><input type="checkbox" id="o-err" data-b="out.err"><span>Send errors to <code>less</code> too (<code>2&gt;&amp;1</code>)</span></label>
   </div>
@@ -464,8 +464,8 @@ function build(){
   const LE=S.out.less&&S.out.err;
   if(sh==='posix'&&(S.out.less||S.out.pretty)&&!o.s)w.push('curl shows a progress meter when its output is piped'+(LE?', and 2>&1 sends it into less':'')+'. Tick Silent (-s) on the Options tab to hide it'+(LE?' (add Show errors (-S) to keep error messages).':'.'));
   if(sh==='posix'&&S.out.pretty){
-    if(o.i)w.push('Show response headers (-i) puts the headers in front of the JSON, so json.tool will fail. Untick it, or use Verbose (-v), which sends headers to stderr instead.');
-    if(m==='HEAD')w.push('A HEAD reply has no body, so json.tool has nothing to format.');
+    if(o.i)w.push('Show response headers (-i) puts the headers in front of the JSON, so jq will fail. Untick it, or use Verbose (-v), which sends headers to stderr instead.');
+    if(m==='HEAD')w.push('A HEAD reply has no body, so jq has nothing to format.');
   }
   return {a,w,sh};
 }
@@ -480,8 +480,8 @@ function out(){
     return {t,h,d:x.desc}});
   const sp=S.out.multi?{posix:' \\\n  ',cmd:' ^\n  ',pwsh:' `\n  '}[sh]:' ';
   const px=sh==='posix',L=px&&S.out.less,J=px&&S.out.pretty,E=L&&S.out.err,G=J&&E,pipe=[];
-  if(J)pipe.push({t:'| python3 -m json.tool',d:'Pass the response to Python\'s built-in JSON formatter, which indents it so it is easy to read. Needs python3, and stops with an error if the response is not valid JSON.'});
-  if(E)pipe.push({t:G?') 2>&1':'2>&1',d:G?'Close the group and send standard error (stderr: error messages, plus the details from Verbose) from both curl and Python to standard output (stdout), so it all reaches less.':'Send standard error (stderr: error messages, plus the details from Verbose) to the same place as standard output (stdout), so they reach less as well.'});
+  if(J)pipe.push({t:'| jq .',d:'Pass the response to jq, a command-line JSON processor. The . filter outputs the JSON unchanged but indented, so it is easy to read. Needs jq installed (for example brew install jq or sudo apt install jq), and stops with an error if the response is not valid JSON.'});
+  if(E)pipe.push({t:G?') 2>&1':'2>&1',d:G?'Close the group and send standard error (stderr: error messages, plus the details from Verbose) from both curl and jq to standard output (stdout), so it all reaches less.':'Send standard error (stderr: error messages, plus the details from Verbose) to the same place as standard output (stdout), so they reach less as well.'});
   if(L)pipe.push({t:'| less',d:'Pass the output to less, a viewer you can scroll through. Space or b pages down and up, / searches, q quits.'});
   const jn=x=>(S.out.multi&&x.t[0]==='|'?sp:' ');
   const tail=pipe.map(x=>jn(x)+x.t).join(''),tailH=pipe.map(x=>esc(jn(x))+`<span class="p">${esc(x.t)}</span>`).join('');
@@ -490,7 +490,7 @@ function out(){
   $('#warn').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('');$('#warn').hidden=!w.length;
   const tr=s=>s.length>64?s.slice(0,61)+'…':s;
   const first={t:c0,d:sh==='pwsh'?'The real curl program. In Windows PowerShell 5.1, plain "curl" is a shortcut for a different command, so curl.exe is used.':'The curl program: it sends a request to a URL and prints the reply.'};
-  $('#explain').innerHTML=[...(G?[{t:'(',d:'Start a group, so that 2>&1 can collect messages from both curl and Python without sending them through the JSON formatter.'}]:[]),first,...P,...pipe].map(p=>`<li><code>${esc(tr(p.t))}</code><span>${esc(p.d)}</span></li>`).join('');
+  $('#explain').innerHTML=[...(G?[{t:'(',d:'Start a group, so that 2>&1 can collect messages from both curl and jq without sending them through the JSON formatter.'}]:[]),first,...P,...pipe].map(p=>`<li><code>${esc(tr(p.t))}</code><span>${esc(p.d)}</span></li>`).join('');
 }
 
 function counts(){
